@@ -1,0 +1,17 @@
+name: relay_mailplug
+on:
+  workflow_dispatch:
+    inputs:
+      script_b64:
+        description: base64 bash script
+        required: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - name: run
+        run: |
+          echo "${{ inputs.script_b64 }}" | base64 -d > /tmp/s.sh
+          echo "=== META ==="; wc -c /tmp/s.sh
+          bash /tmp/s.sh 2>&1
