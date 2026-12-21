@@ -1,0 +1,2 @@
+# sqlab-relay-pub
+relay
